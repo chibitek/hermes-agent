@@ -46,9 +46,9 @@ def validate_servers(servers):
     if not isinstance(servers, list):
         raise AuthorityRefusal('invalid_params', field='editor.mcp_servers',
                                detail=f'must be a list, got {type(servers).__name__}')
-    if len(servers) > 16:
+    if len(servers) > 64:
         raise AuthorityRefusal('invalid_params', field='editor.mcp_servers',
-                               detail=f'at most 16 servers, got {len(servers)}')
+                               detail=f'at most 64 servers, got {len(servers)}')
     if len(_json(servers)) > 65536:
         raise AuthorityRefusal('invalid_params', field='editor.mcp_servers',
                                detail='the serialized server list exceeds 65536 bytes')
