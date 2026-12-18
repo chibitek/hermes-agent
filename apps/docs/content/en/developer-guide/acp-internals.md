@@ -43,6 +43,12 @@ message; actual partial assistant text remains visible. Terminal outcomes come
 from the gateway's structured execution result, not from assistant prose or a
 session-wide cancellation flag.
 
+## Editor MCP capacity
+
+A session accepts up to 64 editor MCP servers. The serialized server list remains
+limited to 65,536 bytes, with unique names and validated transport specifications.
+Editors with a matching client-side limit must update both sides together.
+
 ## Major components
 
 ### `HermesACPAgent`
